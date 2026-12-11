@@ -47,3 +47,8 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Local data files (third-party data, not redistributed)
+Waveform.arff
+*.arff
+*.csv

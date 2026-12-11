@@ -1,11 +1,11 @@
 # Images
 
-Visualizations generated during the anomaly detection analysis.
+Figures from the anomaly detection analysis.
 
-Includes:
-- Distribution analysis
-- Outlier visualizations
-- Distance-based anomaly detection
-- LOF analysis
-- Clustering results
-- Residual and multivariate diagnostics
+| File | Content |
+|---|---|
+| `iqr_outliers.png` | Univariate outliers detected with the IQR rule |
+| `global_boxplot_outliers.png` | Global boxplot analysis of outliers |
+| `mahalanobis_qqplot.png` | QQ plot of Mahalanobis distances |
+| `lof_scores.png` | Local Outlier Factor (LOF) scores |
+| `lof_zoom.png` | Zoomed view of the LOF results |

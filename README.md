@@ -1,24 +1,39 @@
 # Multivariate Anomaly Detection
 
-Statistical and multivariate anomaly detection project using the Waveform dataset and techniques such as IQR, Grubbs test, Mahalanobis distance, LOF, and clustering-based methods.
+Anomaly detection on the Waveform dataset combining univariate and multivariate methods: IQR, Grubbs test, Mahalanobis distance, Local Outlier Factor (LOF) and clustering-based approaches.
+
+Academic project developed for the anomaly detection module of the Master's in Data Science and Computer Engineering (Universidad de Granada).
+
+> The analysis code is not published in this repository. The report and figures document the methodology and results.
+
+---
+
+## Table of contents
+
+- [Overview](#overview)
+- [Dataset](#dataset)
+- [Methodology](#methodology)
+- [Detection methods](#detection-methods)
+- [Results](#results)
+- [Main findings](#main-findings)
+- [Repository structure](#repository-structure)
+- [Technologies](#technologies)
+- [Future improvements](#future-improvements)
+- [Author](#author)
 
 ---
 
 ## Overview
 
-This project explores anomaly detection techniques applied to the Waveform dataset using both univariate and multivariate approaches.
+The project explores anomaly detection on a multivariate dataset, comparing univariate statistical tests with distance- and density-based methods. The aim is to identify anomalous observations and understand how they behave across variables.
 
-The analysis includes statistical methods, graphical techniques, density-based approaches, and multivariate distance metrics in order to identify anomalous observations and understand their behavior across different variables.
-
-Main components of the project include:
+Main components:
 
 - Data preprocessing and exploratory analysis
-- Univariate outlier detection using IQR
-- Statistical hypothesis testing
-- Normality analysis
-- Multivariate anomaly detection
-- Mahalanobis distance analysis
-- LOF-based anomaly detection
+- Univariate outlier detection with IQR
+- Statistical hypothesis testing and normality analysis
+- Multivariate anomaly detection with Mahalanobis distance
+- Density-based detection with LOF
 - Clustering-based methods
 - Analysis of pure multivariate outliers
 
@@ -26,7 +41,7 @@ Main components of the project include:
 
 ## Dataset
 
-The project uses the Waveform dataset, a synthetic dataset commonly employed for pattern recognition and statistical analysis tasks.
+The project uses the Waveform dataset, a synthetic benchmark commonly used for pattern recognition and statistical analysis.
 
 Dataset characteristics:
 
@@ -35,22 +50,15 @@ Dataset characteristics:
 - Complex multivariate relationships
 - Presence of anomalous observations
 
-The dataset was used to:
-
-- Detect univariate outliers
-- Analyze multivariate anomalies
-- Compare statistical and distance-based methods
-- Study pure multivariate outliers
+The dataset is used to detect univariate outliers, analyse multivariate anomalies, compare statistical and distance-based methods, and study pure multivariate outliers.
 
 ---
 
 ## Methodology
 
-The workflow included the following stages:
-
 1. Data preprocessing
-2. Univariate outlier detection using IQR
-3. Statistical hypothesis testing
+2. Univariate outlier detection with IQR
+3. Statistical hypothesis testing (Grubbs)
 4. Normality analysis
 5. Multivariate anomaly detection
 6. Mahalanobis distance analysis
@@ -58,9 +66,7 @@ The workflow included the following stages:
 8. Clustering-based analysis
 9. Analysis of pure multivariate outliers
 
-### Statistical Analysis
-
-The analysis pipeline included:
+### Statistical analysis
 
 - Boxplot-based outlier detection
 - Gaussian distribution analysis
@@ -71,23 +77,63 @@ The analysis pipeline included:
 
 ---
 
-## Detection Methods
+## Detection methods
 
-The project combines several anomaly detection approaches:
-
-### Univariate Methods
+### Univariate
 
 - IQR-based outlier detection
 - Grubbs hypothesis testing
 - Graphical statistical analysis
 
-### Multivariate Methods
+### Multivariate
 
 - Mahalanobis distance
-- LOF (Local Outlier Factor)
+- Local Outlier Factor (LOF)
 - Clustering-based anomaly detection
 
-The project also studies pure multivariate anomalies, where an observation may not be anomalous in any individual variable but becomes anomalous when considering the global multivariate structure.
+The project also studies **pure multivariate anomalies**: observations that are not extreme in any single variable but become anomalous when the joint structure of the variables is considered.
+
+---
+
+## Results
+
+### IQR-based outlier detection
+
+![IQR outliers](images/iqr_outliers.png)
+
+### Global boxplot analysis
+
+![Global boxplot](images/global_boxplot_outliers.png)
+
+### Mahalanobis QQ plot
+
+![Mahalanobis QQ plot](images/mahalanobis_qqplot.png)
+
+### LOF-based anomaly detection
+
+![LOF scores](images/lof_scores.png)
+
+---
+
+## Main findings
+
+- The dataset contains many univariate anomalies, likely produced by the synthetic Gaussian noise.
+- Several observations are anomalous in multiple variables at once.
+- Statistical methods depend strongly on normality assumptions.
+- Pure multivariate outliers are identified even though they are not extreme in individual variables.
+- LOF and Mahalanobis distance provide complementary perspectives.
+- Biplot visualisation is less informative because of the dimensionality and density of the data.
+
+---
+
+## Repository structure
+
+```text
+.
+├── README.md    Project overview (this file)
+├── images/      Figures from the anomaly detection analysis
+└── report/      Full project report
+```
 
 ---
 
@@ -103,81 +149,18 @@ The project also studies pure multivariate anomalies, where an observation may n
 
 ---
 
-## Evaluation Criteria
+## Future improvements
 
-The analysis focused on:
-
-- Detection of extreme observations
-- Statistical normality verification
-- Comparison between univariate and multivariate anomalies
-- Density-based anomaly scoring
-- Interpretation of anomalous multivariate combinations
-
-Special attention was given to understanding the limitations and assumptions of statistical methods under non-normal distributions.
-
----
-
-## Results
-
-### IQR-Based Outlier Detection
-
-![IQR Outliers](images/iqr_outliers.png)
-
----
-
-### Global Boxplot Analysis
-
-![Global Boxplot](images/global_boxplot_outliers.png)
-
----
-
-### Mahalanobis QQ Plot
-
-![Mahalanobis QQ Plot](images/mahalanobis_qqplot.png)
-
----
-
-### LOF-Based Anomaly Detection
-
-![LOF Scores](images/lof_scores.png)
-
----
-
-## Main Findings
-
-- The dataset contains numerous univariate anomalies likely generated by synthetic Gaussian noise.
-- Several observations showed anomalies across multiple variables simultaneously.
-- Statistical methods strongly depend on normality assumptions.
-- Pure multivariate outliers were identified despite not being extreme in individual variables.
-- LOF and Mahalanobis distance provided valuable complementary perspectives for anomaly detection.
-- Biplot visualization was less informative due to the high dimensionality and density of the dataset.
-
----
-
-## Repository Structure
-
-```text
-scripts/        -> R analysis scripts
-images/         -> figures and visual results
-report/         -> project report
-```
-
----
-
-## Future Improvements
-
-Possible extensions of this project include:
-
-- Isolation Forest implementation
-- One-Class SVM anomaly detection
+- Isolation Forest
+- One-Class SVM
 - Correlation matrix analysis
 - Dimensionality reduction techniques
-- Deep learning approaches for anomaly detection
+- Deep learning approaches to anomaly detection
 - Comparative benchmarking across methods
 
 ---
 
 ## Author
 
-Ana Fuentes Rodríguez.   
+**Ana Fuentes Rodríguez**
 BSc in Physics | MSc in Data Science and Computer Engineering
